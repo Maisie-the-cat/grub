@@ -26,7 +26,8 @@
 /* The size of long.  */
 #define GRUB_HOST_SIZEOF_LONG	4
 
-/* powerpc is little-endian.  */
-#undef GRUB_HOST_WORDS_LITTLEENDIAN
+/* powerpc is big-endian.  */
+#define GRUB_HOST_WORDS_BIGENDIAN	1
+
 
 #endif /* ! GRUB_TYPES_CPU_HEADER */
