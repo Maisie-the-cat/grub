@@ -20,10 +20,17 @@
 #ifndef PUPA_SETJMP_HEADER
 #define PUPA_SETJMP_HEADER	1
 
+#ifdef PUPA_UTIL
+#include <setjmp.h>
+typedef jmp_buf pupa_jmp_buf;
+#define pupa_setjmp setjmp
+#define pupa_longjmp longjmp
+#else
 /* This must define pupa_jmp_buf.  */
 #include <pupa/cpu/setjmp.h>
 
 int pupa_setjmp (pupa_jmp_buf env);
 void pupa_longjmp (pupa_jmp_buf env, int val) __attribute__ ((noreturn));
+#endif
 
 #endif /* ! PUPA_SETJMP_HEADER */
