@@ -30,6 +30,7 @@ void pupa_util_info (const char *fmt, ...);
 void pupa_util_error (const char *fmt, ...) __attribute__ ((noreturn));
 
 void *xmalloc (size_t size);
+void *xrealloc (void *ptr, size_t size);
 char *xstrdup (const char *str);
 
 char *pupa_util_get_path (const char *dir, const char *file);
