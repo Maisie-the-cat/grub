@@ -27,33 +27,17 @@
 #include <grub/cache.h>
 #include <grub/kernel.h>
 #include <grub/efi/efi.h>
-#include <grub/machine/time.h>
-
-void
-grub_stop (void)
-{
-  grub_efi_exit ();
-}
-
-grub_uint32_t
-grub_get_rtc (void)
-{
-  return 0; /* FIXME */
-}
 
 void
 grub_machine_init (void)
 {
-  grub_efi_set_text_mode (1);
-  grub_efi_output_string ("test!\r\n");
-
-  /* Stop immediately at the moment...  */
-  grub_stop ();
+  grub_efi_init ();
 }
 
 void
 grub_machine_fini (void)
 {
+  grub_efi_fini ();
 }
 
 void
