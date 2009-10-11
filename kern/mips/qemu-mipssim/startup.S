@@ -49,7 +49,7 @@ bsscont:
 	sb $0,0($t1)
 	addiu $t1,$t1,1
 	sltu $t3,$t1,$t2
-	bne $3, $0, bsscont
+	bne $t3, $t0, bsscont
 
 	li $sp, GRUB_MACHINE_MEMORY_STACK_HIGH
 	b grub_main
