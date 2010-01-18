@@ -1,6 +1,6 @@
 /*
  *  GRUB  --  GRand Unified Bootloader
- *  Copyright (C) 2002,2003,2007,2008  Free Software Foundation, Inc.
+ *  Copyright (C) 2002,2003,2007,2008,2010  Free Software Foundation, Inc.
  *
  *  GRUB is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
@@ -19,15 +19,16 @@
 #ifndef GRUB_MACHINE_KERNEL_HEADER
 #define GRUB_MACHINE_KERNEL_HEADER   1
 
-/* The prefix which points to the directory where GRUB modules and its
-   configuration file are located.  */
-extern char grub_prefix[];
-
 /* The offset of GRUB_PREFIX.  */
 #define GRUB_KERNEL_MACHINE_PREFIX		0x8
 
 /* End of the data section. */
 #define GRUB_KERNEL_MACHINE_DATA_END		0x50
 
-#endif /* ! GRUB_MACHINE_KERNEL_HEADER */
+#ifndef ASM_FILE
+/* The prefix which points to the directory where GRUB modules and its
+   configuration file are located.  */
+extern char grub_prefix[];
+#endif
 
+#endif /* ! GRUB_MACHINE_KERNEL_HEADER */
