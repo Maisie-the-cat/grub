@@ -33,6 +33,6 @@ struct grub_keyboard_layout
   grub_uint32_t keyboard_map_shift_l3[GRUB_KEYBOARD_LAYOUTS_ARRAY_SIZE];
 };
 
-unsigned grub_term_map_key (int code, int status);
+unsigned EXPORT_FUNC(grub_term_map_key) (int code, int status);
 
 #endif /* GRUB_KEYBOARD_LAYOUTS  */
